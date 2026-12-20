@@ -1,0 +1,3 @@
+Cedar (cedar-policy/cedar), WebAssembly build, package @cedar-policy/cedar-wasm 4.16.0.
+Open source, Apache License 2.0. Source: https://github.com/cedar-policy/cedar
+Files here are copied unmodified from the package's "web" folder.

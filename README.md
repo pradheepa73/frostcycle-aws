@@ -2,7 +2,7 @@
 
 A winter secret-santa where nobody has to trust the organizer. Everyone signs the guest list and the off-limits pairs, each signature is timestamped before a deadline, and the gift ring is seeded by a public randomness beacon. Anyone can replay the draw offline and see it turn **red** if a single byte was changed.
 
-**Live site:** _paste your Amplify link here_  
+**Live site:** https://pradheepa73.github.io/frostcycle-aws/ (hosted on GitHub Pages)  
 **Demo video:** _paste your video link here_
 
 ## Try it (2 minutes)
@@ -20,7 +20,10 @@ A winter secret-santa where nobody has to trust the organizer. Everyone signs th
 ## Honest limits
 - The draw screens run in **local demo mode**: all people are simulated on one device and names never leave the browser.
 - The randomness beacon and timestamps are **simulated** in the demo. The verifier flags this in amber. Checking the real drand signature and a real RFC 3161 timestamp authority is the next step.
-- Encrypted gift cards and the AWS backend (Cognito, Lambda, KMS, DynamoDB) are designed but not wired to these screens.
+- Cedar is wired into the off-limits step of the draw screens only (not yet the verifier). Encrypted gift cards and the AWS backend (Cognito, Lambda, KMS, DynamoDB) are designed but not wired to these screens.
+
+## Built with AWS open source: Cedar
+The off-limits pair rules run on **Cedar**, AWS's open-source policy language. They are written in `policy/frostcycle.cedar` (who may request a pair, the 2-request limit, the N-4 cap). In the draw screens, every **Add pair** click asks Cedar for a decision first (`cedar-gate.mjs`, `cedar-browser.mjs`), using the `@cedar-policy/cedar-wasm` 4.16.0 build in `vendor/cedar/`. It runs in the browser: no AWS account is needed. If Cedar cannot load, the app falls back to its built-in checks and says so. Tests: `cd core && node --test test/cedar.test.mjs`.
 
 ## Security design in one line per layer
 Edge (CloudFront, WAF, strict CSP) · Identity (Cognito SRP) · Gatekeeper (Lambda authorizer) · Pseudonyms (KMS-blinded ids, no emails in the data table) · Consent (signed off-limits pairs) · Tamper evidence (signatures plus timestamps) · Fair randomness (public drand round).

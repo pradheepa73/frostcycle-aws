@@ -34,10 +34,23 @@ function banProblem(a, b) {
   const t = analyse(Ps(), [...g.bans, { minP: x, maxP: y, requesterP: a.P, sig: '00'.repeat(64) }]);
   return t.problems.length ? 'That would leave the draw too tight: ' + t.problems[0] : null;
 }
+// Asks AWS Cedar (open source policy engine) whether this request is allowed. Falls back to the built-in checks if Cedar cannot load.
+async function cedarGate(a, b) {
+  const g = S.g, n = g.members.length, F = window.FrostCedar, [x, y] = [a.P, b.P].sort();
+  if (!F) return { note: 'Cedar could not load in this browser, so the built-in checks were used.' };
+  try { await F.ready; } catch (e) { return { note: 'Cedar could not load in this browser, so the built-in checks were used.' }; }
+  const inv = (p) => g.bans.filter((k) => k.minP === p || k.maxP === p).length + 1;
+  const r = F.check({ requester: a.P, groupId: g.groupId, requesterInPair: a.P === x || a.P === y, requestsUsed: g.bans.filter((k) => k.requesterP === a.P).length, maxRequests: LIMITS.maxBansPerRequester, mostInvolved: Math.max(inv(a.P), inv(b.P)), maxInvolved: n - 4 });
+  if (r.allowed) return { note: `Cedar: allowed by policy "${r.policies.join(', ')}".` };
+  const why = r.policies.includes('request-limit') ? `${a.name} already asked for ${LIMITS.maxBansPerRequester} pairs` : r.policies.includes('involvement-cap') ? 'one person would be in too many off-limits pairs' : 'only someone in the pair may request it';
+  return { denied: `Cedar denied this request: ${why}${r.policies.length ? ` (policy "${r.policies.join(', ')}")` : ''}.` };
+}
 async function addBan(a, b) {
+  if (a === b) return say('Pick two different people.');
+  const c = await cedarGate(a, b); if (c.denied) return say(c.denied);
   const p = banProblem(a, b); if (p) return say(p);
   const g = S.g, [x, y] = [a.P, b.P].sort();
-  g.bans.push({ minP: x, maxP: y, requesterP: a.P, sig: await sign(a.priv, banMessage(g.groupId, g.v, x, y)) }); say(''); render();
+  g.bans.push({ minP: x, maxP: y, requesterP: a.P, sig: await sign(a.priv, banMessage(g.groupId, g.v, x, y)) }); S.cedarNote = c.note; say(''); render();
 }
 function freeze() {
   const g = S.g, dV = Math.floor(Date.now() / 1000) + 900, margin = 180, drandRound = roundAt(dV + margin, DRAND), r = roster();
@@ -82,7 +95,7 @@ function vBans() {
     msg(),
     h('div', {}, g.bans.length ? g.bans.map((k) => h('div', { class: 'ban' }, h('span', {}, `${nm(k.minP)} ↔ ${nm(k.maxP)}  `, h('small', {}, `(asked by ${nm(k.requesterP)}, signed)`)), h('button', { onclick: () => { g.bans.splice(g.bans.indexOf(k), 1); render(); } }, 'Remove'))) : h('p', { class: 'hint' }, 'No pairs yet. That is fine.')),
     h('div', { class: 'stats' }, h('div', { class: 'stat' }, h('b', {}, A.H.toLocaleString()), h('small', {}, 'possible rings')), h('div', { class: 'stat' }, h('b', {}, Math.log2(A.H).toFixed(1) + ' bits'), h('small', {}, 'anonymity budget')), h('div', { class: 'stat' }, h('b', {}, String(A.minDegree)), h('small', {}, 'fewest options per person'))),
-    h('button', { class: 'go', disabled: A.problems.length > 0, onclick: freeze }, 'Lock the group →'), h('p', { class: 'hint' }, 'Off-limits pairs are frozen at the lock. After that nobody can add or change one.'));
+    h('p', { class: 'hint' }, S.cedarNote || 'Every request is checked by AWS Cedar policies (policy/frostcycle.cedar).'), h('button', { class: 'go', disabled: A.problems.length > 0, onclick: freeze }, 'Lock the group →'), h('p', { class: 'hint' }, 'Off-limits pairs are frozen at the lock. After that nobody can add or change one.'));
 }
 function vLock() {
   const g = S.g, L = g.lock, n = g.members.length, ok = String(S.headcount).trim() === String(n), signed = Object.keys(g.lockSigs).length, mins = Math.max(0, Math.round((L.dV - Date.now() / 1000) / 60));

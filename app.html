@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>FrostCycle: start a draw</title>
 <link rel="stylesheet" href="verifier.css"><link rel="stylesheet" href="app.css"></head>
 <body><main class="narrow">
@@ -9,4 +9,4 @@
 <div class="badge">Local demo mode: all the people below are simulated on this device. The live version signs on each person's own phone.</div>
 <div id="steps" class="steps"></div>
 <div id="view"></div>
-</main><script src="fc.js"></script><script src="app.js"></script></body></html>
+</main><script type="module" src="cedar-browser.mjs"></script><script src="fc.js"></script><script src="app.js"></script></body></html>
