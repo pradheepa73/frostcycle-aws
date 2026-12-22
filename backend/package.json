@@ -1,0 +1,33 @@
+{
+  "name": "frostcycle-aws",
+  "version": "0.14.0",
+  "private": true,
+  "description": "FrostCycle v14 AWS backend (CDK + Lambda)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "synth": "cdk synth -c originSecret=dev-only-synth-secret-0000000000000000",
+    "deploy": "bash scripts/deploy.sh",
+    "build:site": "echo skipped"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.600.0",
+    "@aws-sdk/client-kms": "^3.600.0",
+    "@aws-sdk/lib-dynamodb": "^3.600.0",
+    "aws-jwt-verify": "^4.0.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.140",
+    "@types/node": "^20.14.0",
+    "amazon-cognito-identity-js": "6.3.12",
+    "aws-cdk": "^2",
+    "aws-cdk-lib": "^2.170.0",
+    "constructs": "^10.3.0",
+    "esbuild": "^0.21.5",
+    "three": "^0.187.0",
+    "tsx": "^4.16.0",
+    "typescript": "~5.5.4",
+    "vitest": "^2.0.5"
+  }
+}

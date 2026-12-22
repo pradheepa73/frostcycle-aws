@@ -1,0 +1,5 @@
+#fc-nav{position:fixed;top:14px;right:14px;z-index:99999;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;font:500 14px/1 system-ui,Segoe UI,sans-serif}
+#fc-nav a{color:#dff0ff;text-decoration:none;padding:10px 15px;border-radius:999px;background:#020a1fb3;border:1px solid #8cc0ff55;backdrop-filter:blur(10px);transition:background .2s,border-color .2s}
+#fc-nav a:hover,#fc-nav a:focus-visible{background:#1a4cb0cc;border-color:#bcd9ff;outline:none}
+#fc-nav a.fc-go{background:linear-gradient(#78b4ff,#3f86f0);color:#02122e;border:0;font-weight:600}
+#fc-nav a.fc-go:hover,#fc-nav a.fc-go:focus-visible{background:linear-gradient(#a2ccff,#5f9cf5)}

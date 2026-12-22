@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.drand.sh https://api2.drand.sh https://api3.drand.sh https://drand.cloudflare.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start a FrostCycle draw</title>
+<link rel="stylesheet" href="verifier.css"><link rel="stylesheet" href="start.css"></head><body><canvas id="sn"></canvas>
+<main>
+<nav class="top"><a href="index.html">FrostCycle</a><a href="verifier.html">Verify a draw</a></nav>
+<h1>Start a draw</h1>
+<p class="sub">A gift ring where nobody, including the organizer, can rig who gets whom. Everyone signs the same lock before the random number exists, and anyone can check the result afterwards.</p>
+<ol class="steps" id="steps"><li>Group</li><li>Off-limits pairs</li><li>Lock and sign</li><li>Draw</li><li>Result</li></ol>
+
+<section class="glass step" id="s1">
+ <h2 tabindex="-1">Who is in the ring?</h2>
+ <p class="lead">Add 6 to 15 people. Names stay in this browser. The draw file only holds anonymous codes.</p>
+ <div class="row"><input id="nm" maxlength="24" autocomplete="off" placeholder="Add a name" aria-label="Name to add"><button id="add">Add</button><button id="sample">Use sample names</button></div>
+ <p class="msg" id="m1" role="alert"></p>
+ <ul class="chips" id="chips"></ul>
+ <p class="count" id="cnt"></p>
+ <div class="row mt"><button class="go" id="mk" disabled>Create the group</button></div>
+</section>
+
+<section class="glass step" id="s2" hidden>
+ <h2 tabindex="-1">Who shouldn't draw each other?</h2>
+ <p class="lead">Couples, housemates, anyone who shouldn't end up with each other. Each pair is signed by the person who asked for it, so the organizer cannot add one later. Nobody is told who asked.</p>
+ <div class="pairform">
+  <label>Person<select id="pa"></select></label>
+  <label>and<select id="pb"></select></label>
+  <label>Asked by<select id="pq"></select></label>
+  <button id="addp">Add pair</button>
+ </div>
+ <p class="msg" id="m2" role="alert"></p>
+ <ul class="pairs" id="pairs"></ul>
+ <p class="rule" id="limits"></p>
+ <div class="status" id="status"></div>
+ <label class="live"><input type="checkbox" id="live"><span><b>Use the real drand beacon</b>The draw uses a public random number that the drand network publishes about two minutes after the lock, and the draw file carries its signature. Needs an internet connection.</span></label>
+ <div class="row mt"><button id="back2">Back</button><button class="go" id="tolock">Lock the group</button></div>
+</section>
+
+<section class="glass step" id="s3" hidden>
+ <h2 tabindex="-1">Everyone signs the lock</h2>
+ <p class="lead">The lock fixes the group, the pairs and a deadline into one code. Each signature is timestamped, and a signature stamped after the deadline would void the draw.</p>
+ <div class="lock"><div><small>Lock code</small><code id="lc"></code></div><div><small>Time left to sign</small><b id="cd"></b></div></div>
+ <ul class="sign" id="signs"></ul>
+ <p class="msg bad" id="m3" role="alert"></p>
+ <p class="note">Demo build: this browser holds everyone's keys and signs for them. In a live draw each person signs on their own phone.</p>
+ <div class="row mt"><button id="signall">Sign for everyone</button><button id="relock" hidden>Lock again with a new deadline</button><button class="go" id="todraw" disabled>Go to the draw</button></div>
+</section>
+
+<section class="glass step" id="s4" hidden>
+ <h2 tabindex="-1">Draw from a number nobody could know</h2>
+ <p class="lead" id="d4"></p>
+ <ul class="log" id="log"></ul>
+ <p class="msg bad" id="m4" role="alert"></p>
+ <div class="row mt"><button class="go" id="fetch">Get the random number and draw</button><button id="demobeacon" hidden>Use the demo number instead</button><button id="toresult" class="go" hidden>Show the results</button></div>
+</section>
+
+<section class="glass step" id="s5" hidden>
+ <h2 tabindex="-1">The ring is drawn</h2>
+ <p class="lead">Pass the device around. Each person taps their own name to see who they give a gift to, then hides it again.</p>
+ <ul class="who" id="who"></ul>
+ <div class="reveal" id="rv" aria-live="polite"><small>Tap your name.</small></div>
+ <div class="row mt"><button class="go" id="verify">Verify this draw</button><button id="dl">Download the draw file</button><button id="again">Start a new draw</button></div>
+ <details class="org"><summary>Organizer view (spoils the surprise)</summary><div id="whole"></div></details>
+</section>
+</main>
+<script src="fc-bls.js"></script><script src="fc-core.js"></script><script src="fc-flow.js"></script><script src="start.js"></script></body></html>

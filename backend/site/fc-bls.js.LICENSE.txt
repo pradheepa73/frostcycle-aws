@@ -1,0 +1,2 @@
+fc-bls.js bundles @noble/curves 1.9.7 and @noble/hashes 1.8.0 (MIT, Paul Miller, https://paulmillr.com/noble/) with a ~20-line wrapper, bls-src.mjs.
+Rebuild: npm i @noble/curves esbuild && npx esbuild bls-src.mjs --bundle --minify --format=iife --platform=browser --target=es2020 --outfile=fc-bls.js

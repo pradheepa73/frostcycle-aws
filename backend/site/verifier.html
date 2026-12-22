@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrostCycle Verifier</title>
+<link rel="stylesheet" href="verifier.css"></head><body><canvas id="sn"></canvas>
+<main>
+<a class="back" href="index.html">← Back to the winter</a>
+<h1>FrostCycle Verifier</h1>
+<p class="sub">Checks a draw with no server: every signature, every off-limits pair, every timestamp, and a full replay of the gift ring. Change one byte and watch it break.</p>
+<section class="glass" id="verdict"><div class="orb"></div><div><h2 id="vt">Load a bundle to begin</h2><p id="vd">Use the demo bundle, or open an exported bundle file.</p></div></section>
+<div class="grid">
+ <section class="glass"><h3>Checks</h3><div id="checks"></div></section>
+ <div>
+  <section class="glass"><h3>Bundle</h3><div class="row"><button class="go" id="demo">Create demo bundle</button><label class="btn">Open bundle file<input type="file" id="file" accept=".json,application/json"></label><button id="dl" disabled>Download bundle</button></div>
+   <p class="mt"><small id="meta"></small></p></section>
+  <section class="glass"><h3>Tamper demo</h3><div class="row" id="atk"></div><div class="row mt"><button id="reset" disabled>Reset to original</button></div><div id="last"></div></section>
+  <section class="glass"><h3>Gift ring (replayed, pseudonyms)</h3><div id="ring"><small>No valid ring yet.</small></div></section>
+ </div>
+</div></main>
+<script src="fc.js"></script><script src="verifier.js"></script></body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>FrostCycle · Winter Gift Ring</title>
+<!--SRI_CSS-->
+</head>
+<body>
+<div id="photo" hidden></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main class="panel" id="panel">
+  <h1>FrostCycle</h1>
+  <p class="tag">A gift draw even the server can't peek into.</p>
+  <form id="login" autocomplete="on">
+    <input id="email" type="email" placeholder="email" autocomplete="username" required>
+    <input id="pass" type="password" placeholder="password (12+ chars)" autocomplete="current-password" required>
+    <input id="totp" type="text" inputmode="numeric" placeholder="authenticator code" hidden>
+    <button type="submit">Enter the winter</button>
+  </form>
+  <form id="group" hidden>
+    <input id="gid" type="text" placeholder="group id (32 hex)" pattern="[0-9a-f]{32}" maxlength="32" required>
+    <button type="submit">Light the ring</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="row">
+    <button id="wish" type="button">Make a wish</button>
+    <button id="shake" type="button">Shake the snow</button>
+    <button id="out" type="button" hidden>Sign out</button>
+  </div>
+</main>
+<!--SRI_JS-->
+</body>
+</html>
