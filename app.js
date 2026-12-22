@@ -99,11 +99,11 @@ function vBans() {
 }
 function vLock() {
   const g = S.g, L = g.lock, n = g.members.length, ok = String(S.headcount).trim() === String(n), signed = Object.keys(g.lockSigs).length, mins = Math.max(0, Math.round((L.dV - Date.now() / 1000) / 60));
-  const input = h('input', { type: 'text', inputmode: 'numeric', value: S.headcount, maxlength: 2, 'aria-label': 'Headcount', placeholder: 'how many?', style: false, oninput: (e) => { S.headcount = e.target.value; const okNow = e.target.value.trim() === String(n); document.querySelectorAll('[data-sign]').forEach((bt) => { bt.disabled = !okNow || bt.dataset.done === '1'; }); } });
+  const input = h('input', { type: 'text', inputmode: 'numeric', value: S.headcount, maxlength: 2, 'aria-label': 'Headcount', placeholder: 'type the number', style: false, oninput: (e) => { S.headcount = e.target.value; const okNow = e.target.value.trim() === String(n); document.querySelectorAll('[data-sign]').forEach((bt) => { bt.disabled = !okNow || bt.dataset.done === '1'; }); } });
   input.className = 'short';
   return h('section', { class: 'glass' }, h('h2', { class: 't' }, 'Lock and sign'), h('p', { class: 'lead' }, `Everyone signs the same lock: the ${n} people, the ${g.bans.length} off-limits pairs, the deadline and the future randomness round. Each signature is timestamped before the deadline (${mins} min left).`),
     h('p', { class: 'hint' }, 'Safety string: everyone should see these same six words.'), h('div', { class: 'words' }, L.words),
-    h('div', { class: 'line' }, h('span', {}, `How many people are in this draw? Count them outside the app, then type it:`), input),
+    h('div', { class: 'line' }, h('span', {}, `How many people are in this draw? Count them outside the app, then type that number in the box to unlock Sign:`), input),
     h('div', {}, g.members.map((m) => { const done = !!g.lockSigs[m.P]; return h('div', { class: 'mem' }, h('span', {}, m.name, ' ', h('span', { class: 'pill' + (done ? ' ok' : '') }, done ? 'signed + timestamped' : 'waiting')), h('button', { 'data-sign': 1, 'data-done': done ? 1 : 0, disabled: !ok || done, onclick: () => signLock(m) }, done ? 'Signed' : 'Sign')); })),
     msg(), h('div', { class: 'line' }, h('button', { 'data-sign': 1, 'data-done': signed === n ? 1 : 0, disabled: !ok || signed === n, onclick: async () => { for (const m of g.members) await signLock(m); } }, 'Sign for everyone (demo shortcut)'), h('button', { class: 'go', disabled: signed < n, onclick: () => { S.step = 4; say(''); render(); } }, 'Everyone signed →')));
 }
